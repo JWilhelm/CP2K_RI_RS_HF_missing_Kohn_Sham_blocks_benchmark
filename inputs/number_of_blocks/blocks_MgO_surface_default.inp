@@ -1,0 +1,124 @@
+&GLOBAL
+  PRINT_LEVEL MEDIUM
+  PROJECT blocks_MgO_surface_default
+  RUN_TYPE ENERGY
+  &TIMINGS
+    THRESHOLD 0.001
+  &END TIMINGS
+&END GLOBAL
+&FORCE_EVAL
+  METHOD Quickstep
+  &PRINT
+    &DISTRIBUTION LOW
+    &END DISTRIBUTION
+  &END PRINT
+  &DFT
+    BASIS_SET_FILE_NAME BASIS_ccGTH
+    BASIS_SET_FILE_NAME BASIS_CO_MgO
+    POTENTIAL_FILE_NAME HF_POTENTIALS
+    &MGRID
+      CUTOFF 100
+      REL_CUTOFF 20
+    &END MGRID
+    &POISSON
+      PERIODIC XYZ
+      POISSON_SOLVER PERIODIC
+    &END POISSON
+    &QS
+      EPS_DEFAULT 1.0E-12
+    &END QS
+    &SCF
+      CHOLESKY OFF
+      EPS_EIGVAL 1.0E-5
+      EPS_SCF 1.0E-6
+      MAX_SCF 1
+      IGNORE_CONVERGENCE_FAILURE T
+      SCF_GUESS ATOMIC
+    &END SCF
+    &XC
+      &XC_FUNCTIONAL PBE
+      &END XC_FUNCTIONAL
+    &END XC
+  &END DFT
+  &SUBSYS
+    &CELL
+      ABC [angstrom] 8.95823693 8.95823693 21.6602222298
+    &END CELL
+    &COORD
+      C_aug_ghost        1.49303949     1.49303949     5.61100063
+      O_aug_ghost        1.49303949     1.49303949     6.75201989
+      Mg_aug             1.49303949     1.49303949     3.15100063
+      O                  1.49303949     1.49303949     1.00000000
+      Mg                 0.00000000     0.00000000     1.00000000
+      O_aug             -0.00678551    -0.00678551     3.15641540
+      Mg                 1.49303949     4.47911847     3.10200000
+      O                  1.49303949     4.47911847     1.00000000
+      Mg                 0.00000000     2.98607898     1.00000000
+      O_aug             -0.00678551     2.99286449     3.15641540
+      Mg                 1.49303949     7.46519744     3.10200000
+      O                  1.49303949     7.46519744     1.00000000
+      Mg                 0.00000000     5.97215796     1.00000000
+      O                  0.00000000     5.97215796     3.15641540
+      Mg                 4.47911847     1.49303949     3.10200000
+      O                  4.47911847     1.49303949     1.00000000
+      Mg                 2.98607898     0.00000000     1.00000000
+      O_aug              2.99286449    -0.00678551     3.15641540
+      Mg                 4.47911847     4.47911847     3.10200000
+      O                  4.47911847     4.47911847     1.00000000
+      Mg                 2.98607898     2.98607898     1.00000000
+      O_aug              2.99286449     2.99286449     3.15641540
+      Mg                 4.47911847     7.46519744     3.10200000
+      O                  4.47911847     7.46519744     1.00000000
+      Mg                 2.98607898     5.97215796     1.00000000
+      O                  2.98607898     5.97215796     3.15641540
+      Mg                 7.46519744     1.49303949     3.10200000
+      O                  7.46519744     1.49303949     1.00000000
+      Mg                 5.97215796     0.00000000     1.00000000
+      O                  5.97215796     0.00000000     3.15641540
+      Mg                 7.46519744     4.47911847     3.10200000
+      O                  7.46519744     4.47911847     1.00000000
+      Mg                 5.97215796     2.98607898     1.00000000
+      O                  5.97215796     2.98607898     3.15641540
+      Mg                 7.46519744     7.46519744     3.10200000
+      O                  7.46519744     7.46519744     1.00000000
+      Mg                 5.97215796     5.97215796     1.00000000
+      O                  5.97215796     5.97215796     3.15641540
+    &END COORD
+    &KIND C_aug_ghost
+      ELEMENT C
+      BASIS_SET aug-cc-pvdz-ye
+      BASIS_SET RI_AUX aug-cc-pvtz-jkfit-ye
+      GHOST
+    &END KIND
+    &KIND O_aug_ghost
+      ELEMENT O
+      BASIS_SET aug-cc-pvdz-ye
+      BASIS_SET RI_AUX aug-cc-pvtz-jkfit-ye
+      GHOST
+    &END KIND
+    &KIND Mg_aug
+      ELEMENT Mg
+      BASIS_SET aug-cc-pvdz-ye
+      BASIS_SET RI_AUX aug-cc-pvtz-jkfit-ye
+      POTENTIAL GTH-HF-q10
+    &END KIND
+    &KIND O
+      ELEMENT O
+      BASIS_SET cc-pVDZ-GTH-HF-q6
+      BASIS_SET RI_AUX cc-pvtz-jkfit-ye
+      POTENTIAL GTH-HF-q6
+    &END KIND
+    &KIND Mg
+      ELEMENT Mg
+      BASIS_SET cc-pVDZ-GTH-HF-q10
+      BASIS_SET RI_AUX cc-pvtz-jkfit-ye
+      POTENTIAL GTH-HF-q10
+    &END KIND
+    &KIND O_aug
+      ELEMENT O
+      BASIS_SET aug-cc-pvdz-ye
+      BASIS_SET RI_AUX aug-cc-pvtz-jkfit-ye
+      POTENTIAL GTH-HF-q6
+    &END KIND
+  &END SUBSYS
+&END FORCE_EVAL
